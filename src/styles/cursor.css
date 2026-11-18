@@ -1,0 +1,119 @@
+/* Custom cursor + ambient glow. Only active when CursorProvider adds
+   .has-custom-cursor to <html> (fine pointer, hover-capable, motion allowed). */
+.has-custom-cursor,
+.has-custom-cursor * {
+  cursor: none !important;
+}
+
+/* Preserve native cursors where they matter for usability */
+.has-custom-cursor input,
+.has-custom-cursor textarea,
+.has-custom-cursor [contenteditable='true'] {
+  cursor: text !important;
+}
+.has-custom-cursor select {
+  cursor: pointer !important;
+}
+
+.cursor-dot,
+.cursor-ring,
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.cursor-dot {
+  z-index: 10000;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+}
+.cursor-dot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: #67e8f9;
+  box-shadow: 0 0 12px 2px rgba(6, 182, 212, 0.85);
+  transition: transform var(--duration-fast) var(--ease-premium), opacity var(--duration-fast) ease,
+    background-color 250ms ease;
+}
+
+.cursor-ring {
+  z-index: 9999;
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+}
+.cursor-ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(96, 165, 250, 0.7);
+  box-shadow: 0 0 18px -4px rgba(6, 182, 212, 0.6);
+  transition: transform 350ms var(--ease-premium), border-color 250ms ease,
+    background-color 250ms ease, box-shadow 250ms ease, opacity 250ms ease;
+}
+
+/* Contextual states (data-state on the cursor root) */
+.cursor-root[data-state='link'] .cursor-dot::before {
+  transform: scale(0.5);
+}
+.cursor-root[data-state='link'] .cursor-ring::before {
+  transform: scale(1.6);
+  border-color: rgba(103, 232, 249, 0.95);
+  background-color: rgba(6, 182, 212, 0.08);
+  box-shadow: 0 0 28px 0 rgba(6, 182, 212, 0.45);
+}
+.cursor-root[data-state='card'] .cursor-ring::before {
+  transform: scale(1.25);
+  border-color: rgba(167, 139, 250, 0.85);
+  box-shadow: 0 0 24px -2px rgba(139, 92, 246, 0.5);
+}
+.cursor-root[data-state='text'] .cursor-dot::before,
+.cursor-root[data-state='text'] .cursor-ring::before,
+.cursor-root[data-hidden='true'] .cursor-dot::before,
+.cursor-root[data-hidden='true'] .cursor-ring::before {
+  opacity: 0;
+}
+.cursor-root[data-pressed='true'] .cursor-ring::before {
+  transform: scale(0.85);
+}
+
+/* On light surfaces, swap to a deeper blue so the cursor stays visible */
+.cursor-root[data-surface='light'] .cursor-dot::before {
+  background: #2563eb;
+  box-shadow: 0 0 10px 1px rgba(37, 99, 235, 0.55);
+}
+.cursor-root[data-surface='light'] .cursor-ring::before {
+  border-color: rgba(37, 99, 235, 0.6);
+}
+
+/* Ambient glow that follows the pointer site-wide */
+.cursor-glow {
+  z-index: 1;
+  width: 720px;
+  height: 720px;
+  margin: -360px 0 0 -360px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at center,
+    rgba(37, 99, 235, 0.16) 0%,
+    rgba(6, 182, 212, 0.1) 28%,
+    rgba(139, 92, 246, 0.06) 48%,
+    transparent 68%
+  );
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+.cursor-glow[data-active='true'] {
+  opacity: 1;
+}
+.cursor-glow[data-active='true'][data-surface='light'] {
+  opacity: 0.3;
+}

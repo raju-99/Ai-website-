@@ -1,0 +1,222 @@
+/* ---------- Pointer-aware cards (SpotlightCard) ---------- */
+.interactive-card {
+  --x: 50%;
+  --y: 50%;
+  --glow-opacity: 0;
+  position: relative;
+  isolation: isolate;
+  transition: transform 500ms var(--ease-premium), box-shadow 400ms ease,
+    border-color 400ms ease;
+}
+
+/* Gradient border that brightens where the pointer is */
+.interactive-card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    360px circle at var(--x) var(--y),
+    rgba(103, 232, 249, 0.95),
+    rgba(96, 165, 250, 0.6) 30%,
+    rgba(167, 139, 250, 0.45) 55%,
+    transparent 75%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: var(--glow-opacity);
+  transition: opacity 400ms ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Soft spotlight inside the card */
+.interactive-card[data-spotlight='true']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--x) var(--y),
+    rgba(6, 182, 212, 0.1),
+    rgba(139, 92, 246, 0.05) 40%,
+    transparent 70%
+  );
+  opacity: var(--glow-opacity);
+  transition: opacity 400ms ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.interactive-card > * {
+  position: relative;
+  z-index: 1;
+}
+.interactive-card:hover,
+.interactive-card:focus-within {
+  --glow-opacity: 1;
+}
+
+.card-dark {
+  background: linear-gradient(160deg, rgba(17, 24, 39, 0.9), rgba(8, 13, 26, 0.9));
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: var(--radius-card);
+}
+.card-dark:hover {
+  box-shadow: var(--shadow-card-dark);
+}
+.card-light {
+  background: #fff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: var(--radius-card);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+.card-light:hover {
+  box-shadow: var(--shadow-card-light);
+}
+
+/* Icon micro-interaction inside hovered cards */
+.card-icon {
+  transition: transform 500ms var(--ease-premium), box-shadow 400ms ease;
+}
+.interactive-card:hover .card-icon {
+  transform: translateY(-3px) rotate(-6deg) scale(1.06);
+  box-shadow: 0 10px 30px -10px rgba(6, 182, 212, 0.7);
+}
+
+/* ---------- Section spotlight (hero / CTA) ---------- */
+.section-spotlight {
+  --x: 50%;
+  --y: 40%;
+}
+.section-spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    640px circle at var(--x) var(--y),
+    rgba(6, 182, 212, 0.11),
+    rgba(37, 99, 235, 0.06) 35%,
+    transparent 65%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---------- Background motion ---------- */
+.bg-grid {
+  background-image: linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 85%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 85%);
+}
+.bg-grid-animated {
+  animation: grid-drift 30s linear infinite;
+}
+@keyframes grid-drift {
+  to {
+    background-position: 56px 56px, 56px 56px;
+  }
+}
+.bg-grid-light {
+  background-image: linear-gradient(rgba(37, 99, 235, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37, 99, 235, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 20%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 20%, transparent 80%);
+}
+
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: 0.4;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.text-gradient {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.text-gradient-deep {
+  background: linear-gradient(100deg, #2563eb 0%, #0891b2 50%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.bg-brand-gradient {
+  background: var(--gradient-brand);
+  background-size: 200% 200%;
+}
+
+/* ---------- Lifecycle chevrons ---------- */
+@media (min-width: 1024px) {
+  .chevron {
+    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%, 18px 50%);
+    margin-left: -6px;
+  }
+  .chevron-first {
+    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%);
+    border-radius: 1rem 0 0 1rem;
+  }
+}
+.sheen {
+  animation: sheen 6s ease-in-out infinite;
+}
+@keyframes sheen {
+  0% {
+    transform: translateX(0);
+  }
+  40%,
+  100% {
+    transform: translateX(400%);
+  }
+}
+
+/* ---------- Links ---------- */
+.link-underline {
+  position: relative;
+}
+.link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1.5px;
+  background: var(--gradient-brand);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 450ms var(--ease-premium);
+}
+.link-underline:hover::after,
+.link-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.arrow-nudge svg {
+  transition: transform 350ms var(--ease-premium);
+}
+.arrow-nudge:hover svg,
+.arrow-nudge:focus-visible svg,
+.group:hover .arrow-nudge svg {
+  transform: translateX(4px);
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
