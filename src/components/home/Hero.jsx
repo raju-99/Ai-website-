@@ -99,7 +99,7 @@ export default function Hero() {
                     variants={word}
                     initial="hidden"
                     animate="visible"
-                    className="text-accent inline-block pb-1"
+                    className="inline-block pb-1"
                   >
                     {w}
                   </motion.span>

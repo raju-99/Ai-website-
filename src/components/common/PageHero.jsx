@@ -57,7 +57,7 @@ export default function PageHero({ eyebrow, title, highlight, intro, crumb, chil
           variants={fadeUp}
           className="mt-6 max-w-4xl text-4xl font-bold leading-[1.08] text-white sm:text-5xl lg:text-6xl"
         >
-          {title} {highlight && <span className="text-accent">{highlight}</span>}
+          {highlight ? `${title} ${highlight}` : title}
         </motion.h1>
         {intro && (
           <motion.p variants={fadeUp} className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-400">

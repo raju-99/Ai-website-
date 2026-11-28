@@ -120,7 +120,7 @@ export default function Solutions() {
             {productJourney.map((step, i) => (
               <li key={step}>
                 <SpotlightCard tone="light" tilt={4} className="h-full p-6 text-center">
-                  <span className="font-display text-3xl font-bold text-accent-deep">0{i + 1}</span>
+                  <span className="font-display text-3xl font-bold text-slate-900">0{i + 1}</span>
                   <span className="mt-2 block font-display text-lg font-semibold text-slate-900">{step}</span>
                 </SpotlightCard>
               </li>

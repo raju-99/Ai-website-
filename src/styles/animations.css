@@ -137,13 +137,6 @@
   will-change: transform;
 }
 
-/* Highlighted words use the single accent colour (deep shade on light surfaces) */
-.text-accent {
-  color: var(--color-accent);
-}
-.text-accent-deep {
-  color: var(--color-accent-deep);
-}
 .bg-brand-gradient {
   background: var(--gradient-brand);
   background-size: 200% 200%;

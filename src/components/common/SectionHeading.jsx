@@ -36,12 +36,7 @@ export default function SectionHeading({
           }`}
         >
           {title}
-          {highlight && (
-            <>
-              {' '}
-              <span className={light ? 'text-accent-deep' : 'text-accent'}>{highlight}</span>
-            </>
-          )}
+          {highlight && ` ${highlight}`}
         </Heading>
       </motion.div>
       {intro && (

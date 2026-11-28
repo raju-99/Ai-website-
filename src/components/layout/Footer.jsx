@@ -18,7 +18,7 @@ export default function Footer() {
           <div>
             <Logo />
             <p className="mt-6 max-w-sm font-display text-2xl font-semibold leading-snug text-white">
-              From AI ideas to <span className="text-accent">AI in production.</span>
+              From AI ideas to AI in production.
             </p>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">{siteConfig.summary}</p>
             <div className="mt-8">
