@@ -61,9 +61,6 @@ export const modelServices = [
   },
 ];
 
-export const openModels = ['Llama', 'Mistral', 'Qwen', 'Gemma'];
-export const deploymentTargets = ['GPU', 'CPU', 'Edge', 'Mobile'];
-
 export const lifecycle = [
   { title: 'Data Preparation & Labelling', short: 'Data prep & labelling' },
   { title: 'Training', short: 'Training' },

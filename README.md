@@ -18,14 +18,14 @@ npm run preview   # serve dist/ on http://localhost:4173
 src/
   components/
     cursor/   CursorProvider (single global pointer listener), CustomCursor, CursorGlow
-    motion/   variants, Reveal, StaggerContainer, PageTransition, MagneticButton, SpotlightCard, TiltCard
+    motion/   variants, Reveal, StaggerContainer, PageTransition, MagneticButton, SpotlightCard
     common/   Section, SectionHeading, PageHero, NetworkCanvas, AmbientBackground, StatsGrid, CTASection, …
     layout/   Header, Footer, Layout
     ui/       FeatureCard, ProcessTimeline, LifecycleFlow
-    home/ industries/ contact/
-  pages/      Home, About, Services, Solutions, CustomModels, Industries, Operations, Process, WhyChooseUs, Contact, NotFound
+    home/ contact/
+  pages/      Home, About, Services, Solutions, CustomModels, Operations, Process, WhyChooseUs, Contact, NotFound
   routes/     AppRoutes (lazy routes + AnimatePresence page transitions)
-  data/       PDF content: services, solutions, models, industries, operations, process, whyUs, company, navigation
+  data/       PDF content: services, solutions, models, operations, process, whyUs, company, navigation
   hooks/      useReducedMotion (+ useFinePointer, usePointerEffects), usePointerPosition
   styles/     design-tokens.css, cursor.css, animations.css, index.css
 ```

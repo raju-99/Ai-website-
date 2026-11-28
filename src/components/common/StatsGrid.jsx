@@ -4,17 +4,16 @@ import SpotlightCard from '../motion/SpotlightCard';
 import StatCounter from './StatCounter';
 
 const accents = [
-  'from-electric/30 to-transparent',
-  'from-violet/30 to-transparent',
-  'from-fuchsia-500/25 to-transparent',
-  'from-cyan/30 to-transparent',
+  'from-green-700/30 to-transparent',
+  'from-green-500/25 to-transparent',
+  'from-green-500/30 to-transparent',
 ];
 
-/** The four PDF statistics as animated counters. */
+/** The PDF statistics as animated counters. */
 export default function StatsGrid({ tone = 'dark' }) {
   const light = tone === 'light';
   return (
-    <StaggerContainer as="ul" className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+    <StaggerContainer as="ul" className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
       {stats.map((s, i) => (
         <StaggerItem as="li" key={s.label}>
           <SpotlightCard tone={tone} className="h-full overflow-hidden p-5 sm:p-6">

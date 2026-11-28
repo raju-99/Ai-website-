@@ -1,4 +1,4 @@
-import { Search, FlaskConical, Hammer, RefreshCw, Mail, Phone, MapPin } from 'lucide-react';
+import { Mail, Phone, MapPin } from 'lucide-react';
 import PageTransition from '../components/motion/PageTransition';
 import PageHero from '../components/common/PageHero';
 import Section from '../components/common/Section';
@@ -8,18 +8,20 @@ import Reveal from '../components/motion/Reveal';
 import { phases, singlePhase } from '../data/process';
 import { siteConfig } from '../config/siteConfig';
 
-const phaseIcons = [Search, FlaskConical, Hammer, RefreshCw];
 
 export default function Contact() {
   const { email, phone, location } = siteConfig.contact;
   return (
-    <PageTransition title="Contact Us">
+    <PageTransition
+      title="Contact Us"
+      description="Tell Ramesh AI Services about your AI project, from making existing systems smarter to building new AI products or training custom models on your data."
+    >
       <PageHero
         crumb="Contact Us"
         eyebrow="Let's talk"
-        title="Ready to turn AI into"
-        highlight="results?"
-        intro="Whether you want to make an existing system smarter, launch a new AI product or train a model on your own data, tell us about your project."
+        title="Let's talk about"
+        highlight="your AI project"
+        intro="Whether you want to make an existing system smarter, build a new AI product or train a model on your own data, share a few details and we will shape the right first step."
         network={false}
       />
 
@@ -44,10 +46,10 @@ export default function Contact() {
                 </p>
                 <ol className="mt-6 space-y-4">
                   {phases.map((p, i) => {
-                    const Icon = phaseIcons[i];
+                    const Icon = p.icon;
                     return (
                       <li key={p.title} className="flex gap-4">
-                        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-cyan-400/20 bg-cyan-400/10 text-cyan-300">
+                        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-green-400/20 bg-green-400/10 text-green-300">
                           <Icon size={18} aria-hidden="true" />
                         </span>
                         <div>
@@ -69,17 +71,17 @@ export default function Contact() {
                 <SpotlightCard className="space-y-3 p-7 text-sm">
                   {email && (
                     <a href={`mailto:${email}`} className="flex items-center gap-3 text-slate-300 hover:text-white">
-                      <Mail size={16} className="text-cyan-300" aria-hidden="true" /> {email}
+                      <Mail size={16} className="text-green-300" aria-hidden="true" /> {email}
                     </a>
                   )}
                   {phone && (
                     <a href={`tel:${phone}`} className="flex items-center gap-3 text-slate-300 hover:text-white">
-                      <Phone size={16} className="text-cyan-300" aria-hidden="true" /> {phone}
+                      <Phone size={16} className="text-green-300" aria-hidden="true" /> {phone}
                     </a>
                   )}
                   {location && (
                     <p className="flex items-center gap-3 text-slate-300">
-                      <MapPin size={16} className="text-cyan-300" aria-hidden="true" /> {location}
+                      <MapPin size={16} className="text-green-300" aria-hidden="true" /> {location}
                     </p>
                   )}
                 </SpotlightCard>

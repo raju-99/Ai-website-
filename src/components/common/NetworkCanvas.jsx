@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
-const COLORS = ['103, 232, 249', '96, 165, 250', '167, 139, 250'];
+const COLORS = ['134, 239, 172', '74, 222, 128', '134, 239, 172'];
 const LINK_DISTANCE = 140;
 const POINTER_DISTANCE = 190;
 
@@ -67,7 +67,7 @@ export default function NetworkCanvas({ density = 1, className = '' }) {
         }
         const pd = Math.hypot(a.x - pointer.x, a.y - pointer.y);
         if (pd < POINTER_DISTANCE) {
-          ctx.strokeStyle = `rgba(103, 232, 249, ${0.35 * (1 - pd / POINTER_DISTANCE)})`;
+          ctx.strokeStyle = `rgba(134, 239, 172, ${0.35 * (1 - pd / POINTER_DISTANCE)})`;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(pointer.x, pointer.y);

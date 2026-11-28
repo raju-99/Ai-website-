@@ -4,12 +4,9 @@ export default {
   theme: {
     extend: {
       colors: {
-        midnight: '#080D1A',
-        ink: '#111827',
-        electric: '#2563EB',
-        cyan: { DEFAULT: '#06B6D4', 300: '#67E8F9', 400: '#22D3EE' },
-        violet: { DEFAULT: '#8B5CF6', 300: '#C4B5FD', 400: '#A78BFA' },
-        mist: '#F8FAFC',
+        midnight: '#07110D',
+        ink: '#0D1A14',
+        mist: '#F3FAF5',
         muted: '#94A3B8',
       },
       fontFamily: {

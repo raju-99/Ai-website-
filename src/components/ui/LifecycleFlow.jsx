@@ -4,12 +4,12 @@ import { lifecycle } from '../../data/models';
 import { staggerParent, viewport, ease } from '../motion/variants';
 
 const stepColors = [
-  'from-indigo-600 to-indigo-500',
-  'from-violet-700 to-violet-600',
-  'from-purple-600 to-fuchsia-600',
-  'from-fuchsia-600 to-pink-600',
-  'from-pink-600 to-rose-600',
-  'from-rose-600 to-red-500',
+  'from-green-950 to-green-900',
+  'from-green-900 to-green-800',
+  'from-green-800 to-green-800',
+  'from-green-800 to-green-700',
+  'from-green-700 to-green-700',
+  'from-green-700 to-green-600',
 ];
 
 const step = {
@@ -54,7 +54,7 @@ export default function LifecycleFlow({ tone = 'light' }) {
         viewport={viewport}
         className={`mt-5 flex items-center gap-2 text-sm ${light ? 'text-slate-500' : 'text-slate-400'}`}
       >
-        <RefreshCw size={15} className={light ? 'text-electric' : 'text-cyan-300'} aria-hidden="true" />
+        <RefreshCw size={15} className={light ? 'text-green-700' : 'text-green-300'} aria-hidden="true" />
         Drift monitoring feeds retraining, so the lifecycle loops back as your data changes.
       </motion.p>
     </div>

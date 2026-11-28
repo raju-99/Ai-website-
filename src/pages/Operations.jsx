@@ -24,9 +24,9 @@ function OperateDiagram() {
       <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full">
         <defs>
           <linearGradient id="op-line" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#2563EB" />
-            <stop offset="0.5" stopColor="#06B6D4" />
-            <stop offset="1" stopColor="#8B5CF6" />
+            <stop offset="0" stopColor="#16A34A" />
+            <stop offset="0.5" stopColor="#22C55E" />
+            <stop offset="1" stopColor="#4ADE80" />
           </linearGradient>
         </defs>
         <motion.circle
@@ -81,7 +81,7 @@ function OperateDiagram() {
           style={{ left: `${orbit[i].left}%`, top: `${orbit[i].top}%`, x: '-50%', y: '-50%' }}
         >
           <div className="flex flex-col items-center gap-2">
-            <span className="grid h-12 w-12 place-items-center rounded-2xl border border-cyan-400/30 bg-ink text-cyan-300 shadow-[0_0_30px_-8px_rgba(6,182,212,0.8)] sm:h-14 sm:w-14">
+            <span className="grid h-12 w-12 place-items-center rounded-2xl border border-green-400/30 bg-ink text-green-300 shadow-[0_0_30px_-8px_rgba(34,197,94,0.8)] sm:h-14 sm:w-14">
               <o.icon size={22} />
             </span>
             <span className="hidden w-[9.5rem] text-center text-[0.7rem] font-semibold leading-tight text-slate-300 sm:block">
@@ -96,13 +96,16 @@ function OperateDiagram() {
 
 export default function Operations() {
   return (
-    <PageTransition title="AI Operations">
+    <PageTransition
+      title="Operations"
+      description="LLMOps, governance, cost optimisation, data readiness, enterprise integration (MCP) and team enablement to keep production AI reliable, safe and affordable."
+    >
       <PageHero
-        crumb="AI Operations"
+        crumb="Operations"
         eyebrow="04 · Operate"
         title="Keep AI reliable,"
         highlight="safe and affordable"
-        intro="Launching AI is the start. These services keep it performing in production."
+        intro="Launching AI is only the start. From LLMOps and governance to enterprise integration and team enablement, these services keep AI reliable, secure and cost-efficient in production."
       >
         <MagneticButton to="/contact">Talk About Running AI</MagneticButton>
       </PageHero>
@@ -125,7 +128,7 @@ export default function Operations() {
             <StaggerItem key={o.title}>
               <SpotlightCard tone="light" tilt={4} className="flex h-full flex-col p-7">
                 <div className="flex items-center justify-between">
-                  <span className="card-icon grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-cyan to-electric text-white">
+                  <span className="card-icon grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-green-500 to-green-700 text-white">
                     <o.icon size={22} aria-hidden="true" />
                   </span>
                   <span className="font-display text-sm font-semibold text-slate-300">{String(i + 1).padStart(2, '0')}</span>
@@ -135,7 +138,7 @@ export default function Operations() {
                 <ul className="mt-6 space-y-2 border-t border-slate-100 pt-5">
                   {o.capabilities.map((c) => (
                     <li key={c} className="flex items-center gap-2 text-sm font-medium text-slate-700">
-                      <CheckCircle2 size={16} className="shrink-0 text-cyan" aria-hidden="true" />
+                      <CheckCircle2 size={16} className="shrink-0 text-green-500" aria-hidden="true" />
                       {c}
                     </li>
                   ))}

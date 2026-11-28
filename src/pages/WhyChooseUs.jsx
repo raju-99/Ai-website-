@@ -23,7 +23,7 @@ function ProviderGroup({ label, items, delay = 0 }) {
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0, transition: { duration: 0.5, ease, delay: delay + i * 0.07 } }}
             viewport={viewport}
-            className="rounded-xl border border-white/10 bg-white/[0.05] px-5 py-3 font-display text-sm font-semibold text-white transition-colors hover:border-cyan-400/40"
+            className="rounded-xl border border-white/10 bg-white/[0.05] px-5 py-3 font-display text-sm font-semibold text-white transition-colors hover:border-green-400/40"
           >
             {name}
           </motion.li>
@@ -35,9 +35,12 @@ function ProviderGroup({ label, items, delay = 0 }) {
 
 export default function WhyChooseUs() {
   return (
-    <PageTransition title="Why Choose Us">
+    <PageTransition
+      title="Why Us?"
+      description="Faster delivery, production-grade engineering, measured outcomes, vendor-neutral model and cloud choices, protected data and knowledge transfer to your team."
+    >
       <PageHero
-        crumb="Why Choose Us"
+        crumb="Why Us?"
         eyebrow="Why us"
         title="Why work"
         highlight="with us"
@@ -70,7 +73,7 @@ export default function WhyChooseUs() {
             eyebrow="Vendor-neutral"
             title="The right model and cloud,"
             highlight="without lock-in"
-            intro="We choose the right model and cloud for your needs and avoid lock-in."
+            intro="We select models and clouds on merit, based on the accuracy, privacy and cost your use case needs, so you are never tied to a single provider."
           />
           <Reveal>
             <SpotlightCard tilt={3} className="space-y-8 p-8">

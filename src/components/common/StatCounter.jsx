@@ -24,7 +24,8 @@ export default function StatCounter({ value, suffix = '' }) {
   }, [inView, reduced, value]);
 
   return (
-    <span ref={ref} aria-label={`${value}${suffix}`}>
+    <span ref={ref}>
+      <span className="sr-only">{`${value}${suffix}`}</span>
       <span aria-hidden="true">
         {display}
         {suffix}

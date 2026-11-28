@@ -14,9 +14,12 @@ import { ease, viewport } from '../components/motion/variants';
 
 export default function Process() {
   return (
-    <PageTransition title="Our Process">
+    <PageTransition
+      title="Process"
+      description="A four-phase engagement (Assess, Prove, Build, Run & Improve) with a go / no-go decision after each phase, so you invest more only when results are proven."
+    >
       <PageHero
-        crumb="Our Process"
+        crumb="Process"
         eyebrow="How we engage"
         title="Start small, scale when"
         highlight="results are proven"
@@ -28,7 +31,7 @@ export default function Process() {
               <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 font-medium text-slate-200">
                 {p.title} <span className="text-slate-500">· {p.duration}</span>
               </span>
-              {i < phases.length - 1 && <span className="h-px w-4 bg-cyan-400/50" aria-hidden="true" />}
+              {i < phases.length - 1 && <span className="h-px w-4 bg-green-400/50" aria-hidden="true" />}
             </li>
           ))}
         </ol>
@@ -54,7 +57,7 @@ export default function Process() {
           <Reveal>
             <SpotlightCard tone="light" className="p-8">
               <div className="flex items-center gap-3">
-                <span className="grid h-11 w-11 place-items-center rounded-xl bg-violet/10 text-violet">
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-green-500/10 text-green-500">
                   <GitBranch size={20} aria-hidden="true" />
                 </span>
                 <p className="font-display text-lg font-semibold text-slate-900">End of each phase</p>
@@ -95,14 +98,14 @@ export default function Process() {
         <StaggerContainer className="mx-auto mt-12 grid max-w-4xl gap-5 md:grid-cols-2">
           <StaggerItem>
             <SpotlightCard tilt={4} className="h-full p-7">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-cyan-300">Prove · 4–6 weeks</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-green-300">Prove · 4–6 weeks</p>
               <h3 className="mt-3 text-xl font-semibold text-white">A pilot</h3>
               <p className="mt-2 text-slate-400">{phases[1].deliverable}</p>
             </SpotlightCard>
           </StaggerItem>
           <StaggerItem>
             <SpotlightCard tilt={4} className="h-full p-7">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-cyan-300">For AI you already run</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-green-300">For AI you already run</p>
               <h3 className="mt-3 text-xl font-semibold text-white">An AI health check</h3>
               <p className="mt-2 text-slate-400">
                 Improve the accuracy, speed and cost of AI you already run; add evaluation and guardrails; switch models safely.
@@ -112,7 +115,11 @@ export default function Process() {
         </StaggerContainer>
       </Section>
 
-      <CTASection title="Start with a two-week assessment" secondary={{ label: 'Why Choose Us', to: '/why-us' }} />
+      <CTASection
+        title="Start with a two-week assessment"
+        body={`In two weeks, the Assess phase gives you a ${phases[0].deliverable.charAt(0).toLowerCase()}${phases[0].deliverable.slice(1)} You decide whether to go further from there.`}
+        secondary={{ label: 'Why Us?', to: '/why-us' }}
+      />
     </PageTransition>
   );
 }

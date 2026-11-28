@@ -18,9 +18,9 @@
   padding: 1px;
   background: radial-gradient(
     360px circle at var(--x) var(--y),
-    rgba(103, 232, 249, 0.95),
-    rgba(96, 165, 250, 0.6) 30%,
-    rgba(167, 139, 250, 0.45) 55%,
+    rgba(134, 239, 172, 0.95),
+    rgba(74, 222, 128, 0.6) 30%,
+    rgba(134, 239, 172, 0.45) 55%,
     transparent 75%
   );
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -40,8 +40,8 @@
   border-radius: inherit;
   background: radial-gradient(
     420px circle at var(--x) var(--y),
-    rgba(6, 182, 212, 0.1),
-    rgba(139, 92, 246, 0.05) 40%,
+    rgba(34, 197, 94, 0.1),
+    rgba(74, 222, 128, 0.05) 40%,
     transparent 70%
   );
   opacity: var(--glow-opacity);
@@ -59,7 +59,7 @@
 }
 
 .card-dark {
-  background: linear-gradient(160deg, rgba(17, 24, 39, 0.9), rgba(8, 13, 26, 0.9));
+  background: linear-gradient(160deg, rgba(13, 26, 20, 0.9), rgba(7, 17, 13, 0.9));
   border: 1px solid rgba(148, 163, 184, 0.12);
   border-radius: var(--radius-card);
 }
@@ -82,7 +82,7 @@
 }
 .interactive-card:hover .card-icon {
   transform: translateY(-3px) rotate(-6deg) scale(1.06);
-  box-shadow: 0 10px 30px -10px rgba(6, 182, 212, 0.7);
+  box-shadow: 0 10px 30px -10px rgba(34, 197, 94, 0.7);
 }
 
 /* ---------- Section spotlight (hero / CTA) ---------- */
@@ -96,8 +96,8 @@
   inset: 0;
   background: radial-gradient(
     640px circle at var(--x) var(--y),
-    rgba(6, 182, 212, 0.11),
-    rgba(37, 99, 235, 0.06) 35%,
+    rgba(34, 197, 94, 0.11),
+    rgba(22, 163, 74, 0.06) 35%,
     transparent 65%
   );
   pointer-events: none;
@@ -121,8 +121,8 @@
   }
 }
 .bg-grid-light {
-  background-image: linear-gradient(rgba(37, 99, 235, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(37, 99, 235, 0.06) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(22, 163, 74, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22, 163, 74, 0.06) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 20%, transparent 80%);
   -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 20%, transparent 80%);
@@ -137,17 +137,12 @@
   will-change: transform;
 }
 
-.text-gradient {
-  background: var(--gradient-text);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* Highlighted words use the single accent colour (deep shade on light surfaces) */
+.text-accent {
+  color: var(--color-accent);
 }
-.text-gradient-deep {
-  background: linear-gradient(100deg, #2563eb 0%, #0891b2 50%, #7c3aed 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.text-accent-deep {
+  color: var(--color-accent-deep);
 }
 .bg-brand-gradient {
   background: var(--gradient-brand);

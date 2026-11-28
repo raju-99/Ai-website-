@@ -8,7 +8,6 @@ const About = lazy(() => import('../pages/About'));
 const Services = lazy(() => import('../pages/Services'));
 const Solutions = lazy(() => import('../pages/Solutions'));
 const CustomModels = lazy(() => import('../pages/CustomModels'));
-const Industries = lazy(() => import('../pages/Industries'));
 const Operations = lazy(() => import('../pages/Operations'));
 const Process = lazy(() => import('../pages/Process'));
 const WhyChooseUs = lazy(() => import('../pages/WhyChooseUs'));
@@ -38,7 +37,6 @@ export default function AppRoutes() {
           <Route path="/services" element={<Services />} />
           <Route path="/solutions" element={<Solutions />} />
           <Route path="/custom-models" element={<CustomModels />} />
-          <Route path="/industries" element={<Industries />} />
           <Route path="/operations" element={<Operations />} />
           <Route path="/process" element={<Process />} />
           <Route path="/why-us" element={<WhyChooseUs />} />

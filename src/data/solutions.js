@@ -1,6 +1,6 @@
 import { Network, AudioLines, Target, Clapperboard, TrendingUp, ScanEye, Rocket } from 'lucide-react';
 
-// 02 · BUILD — "Build new AI solutions"
+// 02 · BUILD — "Build Your Solutions in AI"
 export const solutions = [
   {
     slug: 'multi-agent-systems',

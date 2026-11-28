@@ -1,4 +1,3 @@
-import { CheckCircle2 } from 'lucide-react';
 import PageTransition from '../components/motion/PageTransition';
 import Hero from '../components/home/Hero';
 import Section from '../components/common/Section';
@@ -7,17 +6,15 @@ import StatsGrid from '../components/common/StatsGrid';
 import ArrowLink from '../components/common/ArrowLink';
 import CTASection from '../components/common/CTASection';
 import FeatureCard from '../components/ui/FeatureCard';
-import IndustryCard from '../components/industries/IndustryCard';
 import ProcessTimeline from '../components/ui/ProcessTimeline';
 import LifecycleFlow from '../components/ui/LifecycleFlow';
 import Reveal from '../components/motion/Reveal';
 import StaggerContainer, { StaggerItem } from '../components/motion/StaggerContainer';
 import { slideIn } from '../components/motion/variants';
-import { overview, pillars } from '../data/company';
+import { pillars, whatWeBuild } from '../data/company';
 import { services } from '../data/services';
 import { solutions } from '../data/solutions';
 import { modelServices } from '../data/models';
-import { industries } from '../data/industries';
 import { operations } from '../data/operations';
 import { goNoGo } from '../data/process';
 import { reasons } from '../data/whyUs';
@@ -44,45 +41,29 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Company overview */}
+      {/* What we build */}
       <Section id="overview" surface="light" grid>
-        <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-20">
-          <SectionHeading eyebrow="Who we are" title="AI that delivers" highlight="measurable business results" surface="light" />
-          <div>
-            {overview.paragraphs.map((p) => (
-              <Reveal as="p" key={p.slice(0, 24)} className="mb-5 text-lg leading-relaxed text-slate-600">
-                {p}
-              </Reveal>
-            ))}
-            <Reveal className="mt-8 grid gap-4 sm:grid-cols-2">
-              <div className="rounded-2xl border border-slate-200 bg-white p-5">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-electric">Product engineering</p>
-                <ul className="mt-3 space-y-2">
-                  {overview.engineeringDomains.map((d) => (
-                    <li key={d} className="flex items-center gap-2 text-sm font-medium text-slate-800">
-                      <CheckCircle2 size={16} className="text-cyan" aria-hidden="true" /> {d}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="rounded-2xl border border-slate-200 bg-white p-5">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-violet">Hands-on AI delivery</p>
-                <ul className="mt-3 space-y-2">
-                  {overview.aiDelivery.map((d) => (
-                    <li key={d} className="flex items-center gap-2 text-sm font-medium text-slate-800">
-                      <CheckCircle2 size={16} className="text-violet" aria-hidden="true" /> {d}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-            <Reveal className="mt-8">
-              <ArrowLink to="/about" tone="light">
-                More about us
-              </ArrowLink>
-            </Reveal>
-          </div>
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <SectionHeading
+            eyebrow="What we build"
+            title="AI products, platforms and"
+            highlight="automation systems"
+            intro="As an AI engineering and consulting company, we design, develop and run production AI, from enterprise applications and agentic workflows to voice agents and custom models."
+            surface="light"
+          />
+          <Reveal className="shrink-0">
+            <ArrowLink to="/about" tone="light">
+              More about us
+            </ArrowLink>
+          </Reveal>
         </div>
+        <StaggerContainer gap={0.07} className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {whatWeBuild.map((item) => (
+            <StaggerItem key={item.title}>
+              <FeatureCard tone="light" icon={item.icon} title={item.title} description={item.description} to={item.to} tilt={3} />
+            </StaggerItem>
+          ))}
+        </StaggerContainer>
       </Section>
 
       {/* Four service categories */}
@@ -132,12 +113,12 @@ export default function Home() {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHeading
             eyebrow="02 · Build"
-            title="Build new"
-            highlight="AI solutions"
-            intro="When the opportunity needs something new, we design and build it end to end, from proof of concept to production."
+            title="Build your solutions"
+            highlight="in AI"
+            intro="When the opportunity needs something new, we design, develop and deliver it end to end, from proof of concept to production."
           />
           <Reveal className="shrink-0">
-            <ArrowLink to="/solutions">All AI solutions</ArrowLink>
+            <ArrowLink to="/solutions">Explore all seven</ArrowLink>
           </Reveal>
         </div>
         <StaggerContainer gap={0.07} className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -168,8 +149,8 @@ export default function Home() {
           <StaggerContainer as="ul" gap={0.05} className="grid gap-3 sm:grid-cols-2">
             {modelServices.map((m) => (
               <StaggerItem as="li" key={m.title} variants={slideIn('right')}>
-                <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 transition-[border-color,box-shadow] duration-300 hover:border-electric/40 hover:shadow-[0_10px_30px_-18px_rgba(37,99,235,0.6)]">
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-electric/10 text-electric">
+                <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 transition-[border-color,box-shadow] duration-300 hover:border-green-700/40 hover:shadow-[0_10px_30px_-18px_rgba(22,163,74,0.6)]">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-green-700/10 text-green-700">
                     <m.icon size={18} aria-hidden="true" />
                   </span>
                   <span className="text-sm font-semibold text-slate-800">{m.title}</span>
@@ -184,27 +165,8 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* Industries */}
-      <Section spotlight grid>
-        <SectionHeading
-          eyebrow="Industries"
-          title="Ready solution patterns for"
-          highlight="10 industries"
-          intro="Each can also be delivered by business function: customer service, sales and marketing, finance, HR, legal, operations, IT and engineering."
-          align="center"
-        />
-        <StaggerContainer gap={0.05} className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-          {industries.map((ind) => (
-            <StaggerItem key={ind.name}>
-              <IndustryCard industry={ind} compact />
-            </StaggerItem>
-          ))}
-        </StaggerContainer>
-        <SectionFooter to="/industries" label="Explore industries" />
-      </Section>
-
-      {/* AI operations */}
-      <Section surface="light">
+      {/* AI operations — follows another light section, so it skips its own top padding */}
+      <Section surface="light" className="!pt-0">
         <SectionHeading
           eyebrow="04 · Operate"
           title="Keep AI reliable,"
@@ -233,7 +195,7 @@ export default function Home() {
         <div className="mt-14">
           <ProcessTimeline />
         </div>
-        <Reveal className="mx-auto mt-10 max-w-3xl rounded-2xl border border-violet-400/20 bg-violet-500/[0.07] px-6 py-5 text-center text-slate-300">
+        <Reveal className="mx-auto mt-10 max-w-3xl rounded-2xl border border-green-400/20 bg-green-500/[0.07] px-6 py-5 text-center text-slate-300">
           {goNoGo}
         </Reveal>
         <SectionFooter to="/process" label="See our process" />

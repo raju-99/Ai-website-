@@ -22,11 +22,11 @@
     @apply font-display tracking-tight;
   }
   ::selection {
-    background: rgba(6, 182, 212, 0.35);
+    background: rgba(34, 197, 94, 0.35);
     color: #fff;
   }
   :focus-visible {
-    outline: 2px solid #22d3ee;
+    outline: 2px solid #4ade80;
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -37,13 +37,13 @@
     @apply mx-auto w-full max-w-site px-4 sm:px-6 lg:px-8;
   }
   .eyebrow {
-    @apply inline-flex items-center gap-2 rounded-full px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.18em];
+    @apply inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em];
   }
   .eyebrow-dark {
-    @apply eyebrow border border-cyan-400/25 bg-cyan-400/10 text-cyan-300;
+    @apply eyebrow border border-green-400/25 bg-green-400/10 text-green-300;
   }
   .eyebrow-light {
-    @apply eyebrow border border-electric/15 bg-electric/5 text-electric;
+    @apply eyebrow border border-green-700/15 bg-green-700/5 text-green-700;
   }
   .chip {
     @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-medium;
@@ -52,12 +52,12 @@
     @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-[background-color,border-color,color,box-shadow] duration-300;
   }
   .btn-primary {
-    @apply btn bg-brand-gradient text-white shadow-[0_10px_40px_-12px_rgba(6,182,212,0.7)] hover:shadow-[0_14px_50px_-10px_rgba(6,182,212,0.95)];
+    @apply btn bg-brand-gradient text-[#052e16] shadow-[0_10px_40px_-12px_rgba(34,197,94,0.7)] hover:shadow-[0_14px_50px_-10px_rgba(34,197,94,0.95)];
   }
   .btn-ghost-dark {
-    @apply btn border border-white/15 bg-white/5 text-white backdrop-blur hover:border-cyan-300/50 hover:bg-white/10;
+    @apply btn border border-white/15 bg-white/5 text-white backdrop-blur hover:border-green-300/50 hover:bg-white/10;
   }
   .btn-ghost-light {
-    @apply btn border border-slate-300 bg-white text-slate-900 hover:border-electric/50 hover:text-electric;
+    @apply btn border border-slate-300 bg-white text-slate-900 hover:border-green-700/50 hover:text-green-700;
   }
 }

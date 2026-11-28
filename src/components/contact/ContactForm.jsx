@@ -11,18 +11,18 @@ const serviceGroups = [
   { label: 'Service categories', options: pillars.map((p) => p.title) },
   { label: 'AI services', options: services.map((s) => s.title) },
   { label: 'AI solutions', options: solutions.map((s) => s.title) },
-  { label: 'Other', options: ['Custom AI model', 'AI operations', 'Pilot (Prove phase)', 'Not sure yet'] },
+  { label: 'Other', options: ['Pilot (Prove phase)', 'Not sure yet'] },
 ];
 
 const fieldBase =
-  'peer w-full rounded-xl border bg-white/[0.04] px-4 pb-2.5 pt-6 text-[0.95rem] text-white placeholder-transparent outline-none transition-[border-color,box-shadow,background-color] duration-300 focus:bg-white/[0.07] focus:shadow-[0_0_0_4px_rgba(6,182,212,0.15)]';
+  'peer w-full rounded-xl border bg-white/[0.04] px-4 pb-2.5 pt-6 text-[0.95rem] text-white placeholder-transparent outline-none transition-[border-color,box-shadow,background-color] duration-300 focus:bg-white/[0.07] focus:shadow-[0_0_0_4px_rgba(34,197,94,0.15)]';
 const labelBase =
-  'pointer-events-none absolute left-4 top-2 text-xs font-medium text-slate-400 transition-all duration-200 peer-placeholder-shown:top-4 peer-placeholder-shown:text-[0.95rem] peer-focus:top-2 peer-focus:text-xs peer-focus:text-cyan-300';
+  'pointer-events-none absolute left-4 top-2 text-xs font-medium text-slate-400 transition-all duration-200 peer-placeholder-shown:top-4 peer-placeholder-shown:text-[0.95rem] peer-focus:top-2 peer-focus:text-xs peer-focus:text-green-300';
 
 function Field({ id, label, error, as = 'input', children, className = '', ...props }) {
   const Tag = as;
   const errorId = `${id}-error`;
-  const border = error ? 'border-rose-400/70 focus:border-rose-400' : 'border-white/10 focus:border-cyan-400/70';
+  const border = error ? 'border-rose-400/70 focus:border-rose-400' : 'border-white/10 focus:border-green-400/70';
   return (
     <div className={className}>
       <div className="relative">
@@ -170,9 +170,9 @@ export default function ContactForm() {
                 onBlur={onBlur}
                 aria-invalid={shown('service') ? 'true' : 'false'}
                 aria-describedby={shown('service') ? 'service-error' : undefined}
-                className={`w-full appearance-none rounded-xl border bg-white/[0.04] px-4 pb-2.5 pt-6 text-[0.95rem] outline-none transition-[border-color,box-shadow] duration-300 focus:shadow-[0_0_0_4px_rgba(6,182,212,0.15)] ${
+                className={`w-full appearance-none rounded-xl border bg-white/[0.04] px-4 pb-2.5 pt-6 text-[0.95rem] outline-none transition-[border-color,box-shadow] duration-300 focus:shadow-[0_0_0_4px_rgba(34,197,94,0.15)] ${
                   values.service ? 'text-white' : 'text-slate-500'
-                } ${shown('service') ? 'border-rose-400/70' : 'border-white/10 focus:border-cyan-400/70'}`}
+                } ${shown('service') ? 'border-rose-400/70' : 'border-white/10 focus:border-green-400/70'}`}
               >
                 <option value="" className="bg-ink text-slate-400">
                   Select a service

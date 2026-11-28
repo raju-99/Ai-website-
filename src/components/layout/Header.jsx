@@ -1,17 +1,21 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, X, ArrowRight } from 'lucide-react';
 import Logo from '../common/Logo';
 import MagneticButton from '../motion/MagneticButton';
-import { navLinks } from '../../data/navigation';
-import { ease } from '../motion/variants';
+import MenuToggle from './MenuToggle';
+import MenuPanel from './MenuPanel';
+import { primaryNav, menuNav } from '../../data/navigation';
+
+const MENU_ID = 'site-menu';
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const location = useLocation();
   const toggleRef = useRef(null);
+  const panelRef = useRef(null);
+  const close = useCallback(() => setOpen(false), []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -20,25 +24,32 @@ export default function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Close the mobile menu on navigation
-  useEffect(() => setOpen(false), [location.pathname]);
+  // Close the menu on navigation
+  useEffect(close, [location.pathname, close]);
 
-  // Escape closes the menu; body scroll is locked while it is open
+  // Escape or a click/tap outside the panel closes the menu
   useEffect(() => {
     if (!open) return undefined;
     const onKey = (e) => {
       if (e.key === 'Escape') {
-        setOpen(false);
+        close();
         toggleRef.current?.focus();
       }
     };
+    const onPointerDown = (e) => {
+      if (panelRef.current?.contains(e.target) || toggleRef.current?.contains(e.target)) return;
+      close();
+    };
     document.addEventListener('keydown', onKey);
-    document.body.style.overflow = 'hidden';
+    document.addEventListener('pointerdown', onPointerDown);
     return () => {
       document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = '';
+      document.removeEventListener('pointerdown', onPointerDown);
     };
-  }, [open]);
+  }, [open, close]);
+
+  // Flag the toggle when the current page is one of the links tucked inside the menu
+  const inMenu = menuNav.some((l) => l.to === location.pathname);
 
   return (
     <header
@@ -49,17 +60,21 @@ export default function Header() {
           : 'border-b border-transparent bg-transparent'
       }`}
     >
-      <div className="container-site flex h-[var(--header-height)] items-center justify-between gap-6">
-        <Logo />
+      {/* Desktop: logo left, primary nav centred, CTA + menu right (1fr / auto / 1fr grid) */}
+      <div className="container-site flex h-[var(--header-height)] items-center justify-between gap-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-4">
+        <div className="justify-self-start whitespace-nowrap">
+          <Logo />
+        </div>
 
-        <nav aria-label="Primary" className="hidden xl:block">
+        <nav aria-label="Primary" className="hidden lg:block">
           <ul className="flex items-center gap-1">
-            {navLinks.map((link) => (
+            {primaryNav.map((link) => (
               <li key={link.to}>
                 <NavLink
                   to={link.to}
+                  end={link.to === '/'}
                   className={({ isActive }) =>
-                    `relative block rounded-full px-3 py-2 text-[0.84rem] font-medium transition-colors duration-300 ${
+                    `relative block whitespace-nowrap rounded-full px-4 py-2 text-[0.9rem] font-medium transition-colors duration-300 ${
                       isActive ? 'text-white' : 'text-slate-400 hover:text-white'
                     }`
                   }
@@ -70,7 +85,7 @@ export default function Header() {
                       {isActive && (
                         <motion.span
                           layoutId="nav-active"
-                          className="absolute inset-0 -z-10 rounded-full border border-cyan-400/30 bg-white/[0.06]"
+                          className="absolute inset-0 -z-10 rounded-full border border-green-400/30 bg-white/[0.06]"
                           transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                         />
                       )}
@@ -82,65 +97,20 @@ export default function Header() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 justify-self-end">
           <div className="hidden sm:block">
-            <MagneticButton to="/contact" className="!px-5 !py-2.5">
+            <MagneticButton to="/contact" className="whitespace-nowrap !px-5 !py-2.5">
               Contact Us
             </MagneticButton>
           </div>
-          <button
-            ref={toggleRef}
-            type="button"
-            className="grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-white/5 text-white xl:hidden"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            onClick={() => setOpen((v) => !v)}
-          >
-            {open ? <X size={20} /> : <Menu size={20} />}
-          </button>
+          <MenuToggle ref={toggleRef} open={open} highlight={inMenu} controls={MENU_ID} onClick={() => setOpen((v) => !v)} />
         </div>
       </div>
 
-      <AnimatePresence>
-        {open && (
-          <motion.nav
-            id="mobile-menu"
-            aria-label="Mobile"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto', transition: { duration: 0.45, ease } }}
-            exit={{ opacity: 0, height: 0, transition: { duration: 0.3, ease } }}
-            className="overflow-hidden border-t border-white/10 bg-midnight/95 backdrop-blur-xl xl:hidden"
-          >
-            <motion.ul
-              className="container-site max-h-[calc(100dvh-var(--header-height))] space-y-1 overflow-y-auto py-6"
-              initial="hidden"
-              animate="visible"
-              variants={{ visible: { transition: { staggerChildren: 0.04, delayChildren: 0.08 } } }}
-            >
-              {[{ label: 'Home', to: '/' }, ...navLinks, { label: 'Contact Us', to: '/contact' }].map((link) => (
-                <motion.li
-                  key={link.to}
-                  variants={{ hidden: { opacity: 0, x: -12 }, visible: { opacity: 1, x: 0 } }}
-                >
-                  <NavLink
-                    to={link.to}
-                    end={link.to === '/'}
-                    className={({ isActive }) =>
-                      `flex items-center justify-between rounded-xl px-4 py-3.5 text-base font-medium transition-colors ${
-                        isActive ? 'bg-white/[0.07] text-white' : 'text-slate-300 hover:bg-white/5 hover:text-white'
-                      }`
-                    }
-                  >
-                    {link.label}
-                    <ArrowRight size={16} className="text-cyan-300" aria-hidden="true" />
-                  </NavLink>
-                </motion.li>
-              ))}
-            </motion.ul>
-          </motion.nav>
-        )}
-      </AnimatePresence>
+      {/* Zero-height anchor so the panel aligns with the content edge, not the viewport edge */}
+      <div className="container-site relative">
+        <AnimatePresence>{open && <MenuPanel ref={panelRef} id={MENU_ID} onSelect={close} />}</AnimatePresence>
+      </div>
     </header>
   );
 }

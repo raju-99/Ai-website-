@@ -15,13 +15,16 @@ const metricIcons = [Clock, Crosshair, Receipt];
 
 export default function Services() {
   return (
-    <PageTransition title="AI Services">
+    <PageTransition
+      title="AI Services"
+      description="AI services that add generative AI, AI agents and intelligent automation to your existing applications, data and workflows, without a disruptive rebuild."
+    >
       <PageHero
         crumb="AI Services"
         eyebrow="01 · Enhance"
         title="Make your existing systems"
         highlight="smarter"
-        intro="We add AI to the applications, data and workflows you already own, without a disruptive rebuild."
+        intro="We add generative AI, AI agents and intelligent automation to the applications, data and workflows you already own, without a disruptive rebuild."
       >
         <div className="flex flex-wrap gap-4">
           <MagneticButton to="/contact">Discuss Your AI Project</MagneticButton>
@@ -36,7 +39,7 @@ export default function Services() {
           eyebrow="Eight services"
           title="AI added to what"
           highlight="you already run"
-          intro="Each service plugs into your current applications, data and workflows, so value arrives without a disruptive rebuild."
+          intro="From knowledge assistants and copilots to document intelligence and engineering productivity, each service is integrated with the systems your teams already use."
           surface="light"
         />
         <StaggerContainer gap={0.07} className="mt-14 grid gap-5 md:grid-cols-2">
@@ -70,7 +73,7 @@ export default function Services() {
               return (
                 <StaggerItem key={m}>
                   <SpotlightCard tilt={5} className="flex h-full flex-col items-center p-6 text-center">
-                    <span className="card-icon grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-electric/30 to-violet/30 text-cyan-300">
+                    <span className="card-icon grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-green-700/30 to-green-500/30 text-green-300">
                       <Icon size={24} aria-hidden="true" />
                     </span>
                     <span className="mt-4 font-display text-base font-semibold text-white">{m}</span>
@@ -84,7 +87,7 @@ export default function Services() {
 
       <CTASection
         title="Start with the AI you already run"
-        body={`Not sure where to begin? ${singlePhase} An AI health check improves the accuracy, speed and cost of AI you already run.`}
+        body={`Not sure where to begin? ${singlePhase} A health check improves the accuracy, speed and cost of your current AI, adds evaluation and guardrails, and helps you switch models safely.`}
         secondary={{ label: 'See How We Engage', to: '/process' }}
       />
     </PageTransition>

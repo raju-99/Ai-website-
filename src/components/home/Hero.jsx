@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { Fragment, useRef } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { ArrowDown } from 'lucide-react';
 import AmbientBackground from '../common/AmbientBackground';
@@ -74,33 +74,37 @@ export default function Hero() {
             className="eyebrow-dark"
           >
             <span className="relative flex h-2 w-2" aria-hidden="true">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-cyan-400" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-60" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-green-400" />
             </span>
             {siteConfig.descriptor}
           </motion.p>
 
           <h1 className="mt-7 text-[2.6rem] font-bold leading-[1.04] text-white sm:text-6xl lg:text-[4.4rem]">
-            <span className="sr-only">From AI Ideas to AI in Production.</span>
-            <span aria-hidden="true" className="block">
+            {/* Real spaces between word spans keep the heading readable to copy-paste, search engines and screen readers */}
+            <span className="block">
               {line1.map((w, i) => (
-                <motion.span key={w + i} custom={i} variants={word} initial="hidden" animate="visible" className="mr-[0.25em] inline-block">
-                  {w}
-                </motion.span>
+                <Fragment key={w + i}>
+                  <motion.span custom={i} variants={word} initial="hidden" animate="visible" className="inline-block">
+                    {w}
+                  </motion.span>{' '}
+                </Fragment>
               ))}
             </span>
-            <span aria-hidden="true" className="block">
+            <span className="block">
               {line2.map((w, i) => (
-                <motion.span
-                  key={w + i}
-                  custom={i + line1.length}
-                  variants={word}
-                  initial="hidden"
-                  animate="visible"
-                  className="text-gradient mr-[0.25em] inline-block pb-1"
-                >
-                  {w}
-                </motion.span>
+                <Fragment key={w + i}>
+                  <motion.span
+                    custom={i + line1.length}
+                    variants={word}
+                    initial="hidden"
+                    animate="visible"
+                    className="text-accent inline-block pb-1"
+                  >
+                    {w}
+                  </motion.span>
+                  {i < line2.length - 1 && ' '}
+                </Fragment>
               ))}
             </span>
           </h1>
@@ -133,19 +137,19 @@ export default function Hero() {
           aria-hidden="true"
         >
           <motion.div style={{ x: ringX, y: ringY }} className="absolute inset-0">
-            <div className="absolute inset-0 animate-[spin_60s_linear_infinite] rounded-full border border-dashed border-cyan-400/20" />
-            <div className="absolute inset-[12%] animate-[spin_40s_linear_infinite_reverse] rounded-full border border-violet-400/25">
-              <span className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-violet-400 shadow-[0_0_16px_rgba(167,139,250,0.9)]" />
+            <div className="absolute inset-0 animate-[spin_60s_linear_infinite] rounded-full border border-dashed border-green-400/20" />
+            <div className="absolute inset-[12%] animate-[spin_40s_linear_infinite_reverse] rounded-full border border-green-400/25">
+              <span className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-green-400 shadow-[0_0_16px_rgba(134,239,172,0.9)]" />
             </div>
-            <div className="absolute inset-[26%] animate-[spin_24s_linear_infinite] rounded-full border border-cyan-300/30">
-              <span className="absolute -bottom-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-cyan-300 shadow-[0_0_14px_rgba(103,232,249,0.9)]" />
+            <div className="absolute inset-[26%] animate-[spin_24s_linear_infinite] rounded-full border border-green-300/30">
+              <span className="absolute -bottom-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-green-300 shadow-[0_0_14px_rgba(134,239,172,0.9)]" />
             </div>
           </motion.div>
 
           <motion.div style={{ x: coreX, y: coreY }} className="absolute inset-[36%] grid place-items-center">
             <div className="bg-brand-gradient animate-gradient-pan absolute inset-0 rounded-[2rem] opacity-90 blur-2xl" />
-            <div className="bg-brand-gradient animate-gradient-pan relative grid h-full w-full place-items-center rounded-[2rem] border border-white/20 shadow-[0_0_80px_-10px_rgba(6,182,212,0.8)]">
-              <span className="font-display text-5xl font-bold text-white">R</span>
+            <div className="bg-brand-gradient animate-gradient-pan relative grid h-full w-full place-items-center rounded-[2rem] border border-white/20 shadow-[0_0_80px_-10px_rgba(34,197,94,0.8)]">
+              <span className="font-display text-5xl font-bold text-[#052e16]">R</span>
             </div>
           </motion.div>
 
@@ -173,7 +177,7 @@ export default function Hero() {
           e.preventDefault();
           document.getElementById('overview')?.scrollIntoView({ behavior: 'smooth' });
         }}
-        className="absolute bottom-8 left-1/2 z-[1] hidden -translate-x-1/2 flex-col items-center gap-2 text-xs uppercase tracking-[0.2em] text-slate-500 transition-colors hover:text-cyan-300 sm:flex"
+        className="absolute bottom-8 left-1/2 z-[1] hidden -translate-x-1/2 flex-col items-center gap-2 text-xs uppercase tracking-[0.2em] text-slate-500 transition-colors hover:text-green-300 sm:flex"
       >
         Scroll
         <ArrowDown size={16} className="animate-bounce" aria-hidden="true" />

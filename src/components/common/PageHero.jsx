@@ -22,7 +22,7 @@ export default function PageHero({ eyebrow, title, highlight, intro, crumb, chil
     >
       <AmbientBackground />
       {network && <NetworkCanvas density={0.55} className="opacity-70" />}
-      <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-green-400/40 to-transparent" />
 
       <motion.div
         className="container-site relative z-[1]"
@@ -34,14 +34,14 @@ export default function PageHero({ eyebrow, title, highlight, intro, crumb, chil
           <motion.nav variants={fadeUp} aria-label="Breadcrumb" className="mb-6 text-sm text-slate-400">
             <ol className="flex items-center gap-1.5">
               <li>
-                <Link to="/" className="link-underline hover:text-white">
-                  Home
+                <Link to="/" className="-mx-2 -my-2.5 inline-block px-2 py-2.5 hover:text-white">
+                  <span className="link-underline">Home</span>
                 </Link>
               </li>
               <li aria-hidden="true">
                 <ChevronRight size={14} />
               </li>
-              <li aria-current="page" className="text-cyan-300">
+              <li aria-current="page" className="text-green-300">
                 {crumb}
               </li>
             </ol>
@@ -49,7 +49,7 @@ export default function PageHero({ eyebrow, title, highlight, intro, crumb, chil
         )}
         {eyebrow && (
           <motion.p variants={fadeUp} className="eyebrow-dark">
-            <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" aria-hidden="true" />
+            <span className="h-1.5 w-1.5 rounded-full bg-green-400" aria-hidden="true" />
             {eyebrow}
           </motion.p>
         )}
@@ -57,7 +57,7 @@ export default function PageHero({ eyebrow, title, highlight, intro, crumb, chil
           variants={fadeUp}
           className="mt-6 max-w-4xl text-4xl font-bold leading-[1.08] text-white sm:text-5xl lg:text-6xl"
         >
-          {title} {highlight && <span className="text-gradient">{highlight}</span>}
+          {title} {highlight && <span className="text-accent">{highlight}</span>}
         </motion.h1>
         {intro && (
           <motion.p variants={fadeUp} className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-400">

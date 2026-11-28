@@ -34,8 +34,8 @@ export default function FeatureCard({
           <span
             className={`card-icon grid h-12 w-12 shrink-0 place-items-center rounded-2xl ${
               light
-                ? 'bg-gradient-to-br from-electric to-cyan text-white'
-                : 'border border-cyan-400/20 bg-gradient-to-br from-electric/25 to-violet/20 text-cyan-300'
+                ? 'bg-gradient-to-br from-green-700 to-green-500 text-white'
+                : 'border border-green-400/20 bg-gradient-to-br from-green-700/25 to-green-500/20 text-green-300'
             }`}
           >
             <Icon size={22} aria-hidden="true" />
@@ -49,7 +49,7 @@ export default function FeatureCard({
             size={20}
             aria-hidden="true"
             className={`transition-transform duration-500 ease-premium group-hover:-translate-y-0.5 group-hover:translate-x-0.5 ${
-              light ? 'text-slate-400 group-hover:text-electric' : 'text-slate-500 group-hover:text-cyan-300'
+              light ? 'text-slate-400 group-hover:text-green-700' : 'text-slate-500 group-hover:text-green-300'
             }`}
           />
         )}
@@ -63,7 +63,7 @@ export default function FeatureCard({
       {value && (
         <p
           className={`mt-4 border-l-2 pl-3 text-sm font-medium leading-relaxed ${
-            light ? 'border-electric/40 text-slate-800' : 'border-cyan-400/50 text-slate-200'
+            light ? 'border-green-700/40 text-slate-800' : 'border-green-400/50 text-slate-200'
           }`}
         >
           {value}

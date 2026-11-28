@@ -25,7 +25,7 @@ export default function SectionHeading({
     >
       {eyebrow && (
         <motion.p variants={fadeUp} className={light ? 'eyebrow-light' : 'eyebrow-dark'}>
-          <span className={`h-1.5 w-1.5 rounded-full ${light ? 'bg-electric' : 'bg-cyan-400'}`} aria-hidden="true" />
+          <span className={`h-1.5 w-1.5 rounded-full ${light ? 'bg-green-700' : 'bg-green-400'}`} aria-hidden="true" />
           {eyebrow}
         </motion.p>
       )}
@@ -39,7 +39,7 @@ export default function SectionHeading({
           {highlight && (
             <>
               {' '}
-              <span className={light ? 'text-gradient-deep' : 'text-gradient'}>{highlight}</span>
+              <span className={light ? 'text-accent-deep' : 'text-accent'}>{highlight}</span>
             </>
           )}
         </Heading>

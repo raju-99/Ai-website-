@@ -27,7 +27,7 @@ export default function CTASection({
           initial="hidden"
           whileInView="visible"
           viewport={viewport}
-          className="section-spotlight relative overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#1e1b4b] via-[#2e1065] to-[#0c4a6e] px-6 py-16 text-center sm:px-12 sm:py-20"
+          className="section-spotlight relative overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#052e16] via-[#14532d] to-[#064e3b] px-6 py-16 text-center sm:px-12 sm:py-20"
         >
           <NetworkCanvas density={0.4} className="opacity-60" />
           <div aria-hidden="true" className="bg-brand-gradient animate-gradient-pan absolute inset-x-0 top-0 h-1" />

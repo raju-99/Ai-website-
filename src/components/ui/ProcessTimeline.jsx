@@ -5,10 +5,10 @@ import SpotlightCard from '../motion/SpotlightCard';
 import { fadeUp, scaleIn, staggerParent, viewport } from '../motion/variants';
 
 const phaseGradients = [
-  'from-indigo-500 to-blue-500',
-  'from-violet-600 to-purple-500',
-  'from-pink-600 to-rose-500',
-  'from-teal-600 to-emerald-500',
+  'from-green-900 to-green-800',
+  'from-green-800 to-green-700',
+  'from-green-700 to-green-600',
+  'from-green-600 to-green-500',
 ];
 
 /**
@@ -28,7 +28,7 @@ export default function ProcessTimeline({ variant = 'grid' }) {
     >
       <motion.span
         aria-hidden="true"
-        className="absolute left-0 right-0 top-[3.25rem] hidden h-px origin-left bg-gradient-to-r from-indigo-400 via-pink-400 to-emerald-400 lg:block"
+        className="absolute left-0 right-0 top-[3.25rem] hidden h-px origin-left bg-gradient-to-r from-green-400 via-green-400 to-emerald-400 lg:block"
         variants={{ hidden: { scaleX: 0 }, visible: { scaleX: 1, transition: { duration: 1.4, ease: [0.22, 1, 0.36, 1] } } }}
       />
       {phases.map((p, i) => (
@@ -63,7 +63,7 @@ function VerticalTimeline() {
       <motion.div
         aria-hidden="true"
         style={{ scaleY: progress }}
-        className="absolute bottom-0 left-6 top-0 w-px origin-top bg-gradient-to-b from-indigo-400 via-pink-400 to-emerald-400 shadow-[0_0_12px_rgba(103,232,249,0.6)] md:left-1/2"
+        className="absolute bottom-0 left-6 top-0 w-px origin-top bg-gradient-to-b from-green-400 via-green-400 to-emerald-400 shadow-[0_0_12px_rgba(134,239,172,0.6)] md:left-1/2"
       />
 
       <ol className="space-y-12 md:space-y-20">
@@ -78,7 +78,7 @@ function VerticalTimeline() {
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.8 }}
                 style={{ x: '-50%' }}
-                className={`absolute left-6 top-8 z-[2] grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br text-white shadow-[0_0_30px_-4px_rgba(6,182,212,0.7)] ring-4 ring-midnight md:left-1/2 ${phaseGradients[i]}`}
+                className={`absolute left-6 top-8 z-[2] grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br text-white shadow-[0_0_30px_-4px_rgba(34,197,94,0.7)] ring-4 ring-midnight md:left-1/2 ${phaseGradients[i]}`}
               >
                 <p.icon size={20} />
               </motion.span>
@@ -100,7 +100,7 @@ function VerticalTimeline() {
                     <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-slate-100">{p.duration}</span>
                   </div>
                   <h3 className="mt-4 text-2xl font-semibold text-white sm:text-3xl">{p.title}</h3>
-                  <p className="mt-2 text-xs font-semibold uppercase tracking-[0.16em] text-cyan-300">Deliverable</p>
+                  <p className="mt-2 text-xs font-semibold uppercase tracking-[0.16em] text-green-300">Deliverable</p>
                   <p className="mt-2 text-base leading-relaxed text-slate-300">{p.deliverable}</p>
                   <p className="mt-6 flex items-center gap-2 border-t border-white/10 pt-4 text-sm text-slate-400">
                     <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />

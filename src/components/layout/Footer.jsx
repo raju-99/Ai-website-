@@ -8,17 +8,17 @@ import { siteConfig } from '../../config/siteConfig';
 export default function Footer() {
   const { email, phone, location } = siteConfig.contact;
   return (
-    <footer data-surface="dark" className="relative overflow-hidden border-t border-white/10 bg-[#060a14]">
+    <footer data-surface="dark" className="relative overflow-hidden border-t border-white/10 bg-[#050d09]">
       <div aria-hidden="true" className="bg-grid pointer-events-none absolute inset-0 opacity-50" />
-      <div aria-hidden="true" className="orb bg-electric" style={{ width: 380, height: 380, bottom: '-40%', left: '-10%', opacity: 0.18 }} />
-      <div aria-hidden="true" className="orb bg-violet" style={{ width: 320, height: 320, top: '-30%', right: '-8%', opacity: 0.15 }} />
+      <div aria-hidden="true" className="orb bg-green-700" style={{ width: 380, height: 380, bottom: '-40%', left: '-10%', opacity: 0.18 }} />
+      <div aria-hidden="true" className="orb bg-green-500" style={{ width: 320, height: 320, top: '-30%', right: '-8%', opacity: 0.15 }} />
 
       <div className="container-site relative z-[1] py-16 sm:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_2fr]">
           <div>
             <Logo />
             <p className="mt-6 max-w-sm font-display text-2xl font-semibold leading-snug text-white">
-              From AI ideas to <span className="text-gradient">AI in production.</span>
+              From AI ideas to <span className="text-accent">AI in production.</span>
             </p>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">{siteConfig.summary}</p>
             <div className="mt-8">
@@ -33,8 +33,8 @@ export default function Footer() {
                 <ul className="mt-5 space-y-3">
                   {group.links.map((link) => (
                     <li key={link.to}>
-                      <Link to={link.to} className="link-underline text-sm text-slate-400 transition-colors hover:text-cyan-300">
-                        {link.label}
+                      <Link to={link.to} className="-my-2 inline-block py-2 text-sm text-slate-400 transition-colors hover:text-green-300">
+                        <span className="link-underline">{link.label}</span>
                       </Link>
                     </li>
                   ))}
@@ -49,7 +49,7 @@ export default function Footer() {
             <li key={p.key}>
               <Link
                 to={p.to}
-                className="chip border border-white/10 bg-white/[0.03] text-slate-300 transition-colors hover:border-cyan-400/40 hover:text-white"
+                className="chip border border-white/10 bg-white/[0.03] text-slate-300 transition-colors hover:border-green-400/40 hover:text-white"
               >
                 {p.short}
               </Link>

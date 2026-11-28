@@ -1,5 +1,4 @@
-import { motion } from 'framer-motion';
-import { Crosshair, ShieldCheck, Coins, Server, Cpu, Smartphone, Radio } from 'lucide-react';
+import { Crosshair, ShieldCheck, Coins } from 'lucide-react';
 import PageTransition from '../components/motion/PageTransition';
 import PageHero from '../components/common/PageHero';
 import Section from '../components/common/Section';
@@ -8,10 +7,8 @@ import CTASection from '../components/common/CTASection';
 import SpotlightCard from '../components/motion/SpotlightCard';
 import LifecycleFlow from '../components/ui/LifecycleFlow';
 import MagneticButton from '../components/motion/MagneticButton';
-import Reveal from '../components/motion/Reveal';
 import StaggerContainer, { StaggerItem } from '../components/motion/StaggerContainer';
-import { modelServices, openModels, deploymentTargets } from '../data/models';
-import { ease, viewport } from '../components/motion/variants';
+import { modelServices } from '../data/models';
 
 const reasons = [
   { icon: Crosshair, label: 'Accurate', text: 'Adapted to your terminology, tone, data and domain.' },
@@ -19,13 +16,15 @@ const reasons = [
   { icon: Coins, label: 'Affordable', text: 'Compact, optimised models sized to the task.' },
 ];
 
-const targetIcons = { GPU: Server, CPU: Cpu, Edge: Radio, Mobile: Smartphone };
 
 export default function CustomModels() {
   return (
-    <PageTransition title="Custom AI Models">
+    <PageTransition
+      title="Custom Models"
+      description="Fine-tuned LLMs, private open-source models, machine learning, deep learning and computer vision models trained on your data and deployed where you need them."
+    >
       <PageHero
-        crumb="Custom AI Models"
+        crumb="Custom Models"
         eyebrow="03 · Models"
         title="Custom AI"
         highlight="model building"
@@ -41,7 +40,7 @@ export default function CustomModels() {
           {reasons.map((r) => (
             <StaggerItem key={r.label}>
               <SpotlightCard tone="light" tilt={4} className="h-full p-7 text-center">
-                <span className="card-icon mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-fuchsia-500 to-violet text-white">
+                <span className="card-icon mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-green-500 to-green-500 text-white">
                   <r.icon size={24} aria-hidden="true" />
                 </span>
                 <h3 className="mt-5 text-xl font-semibold text-slate-900">Not {r.label.toLowerCase()} enough?</h3>
@@ -64,7 +63,7 @@ export default function CustomModels() {
           {modelServices.map((m, i) => (
             <StaggerItem as="li" key={m.title}>
               <SpotlightCard tilt={3} className="flex h-full gap-5 p-6">
-                <span className="card-icon grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-fuchsia-400/20 bg-gradient-to-br from-fuchsia-500/25 to-violet/25 text-fuchsia-200">
+                <span className="card-icon grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-green-400/20 bg-gradient-to-br from-green-500/25 to-green-500/25 text-green-200">
                   <m.icon size={22} aria-hidden="true" />
                 </span>
                 <div>
@@ -75,7 +74,7 @@ export default function CustomModels() {
                   <p className="mt-2 text-[0.95rem] leading-relaxed text-slate-400">{m.deliver}</p>
                   <ul className="mt-4 flex flex-wrap gap-2" aria-label={`${m.title} techniques`}>
                     {m.techniques.map((t) => (
-                      <li key={t} className="chip border border-fuchsia-300/20 bg-fuchsia-400/10 text-fuchsia-100">
+                      <li key={t} className="chip border border-green-300/20 bg-green-400/10 text-green-100">
                         {t}
                       </li>
                     ))}
@@ -87,58 +86,8 @@ export default function CustomModels() {
         </StaggerContainer>
       </Section>
 
-      {/* Open models + deployment targets */}
-      <Section surface="light" grid>
-        <div className="grid gap-10 lg:grid-cols-2">
-          <Reveal>
-            <SpotlightCard tone="light" className="h-full p-8">
-              <p className="eyebrow-light">Small and private models</p>
-              <h3 className="mt-5 text-2xl font-bold text-slate-900">Compact open-source models</h3>
-              <p className="mt-3 text-slate-600">Hosted in your own cloud or on-premise.</p>
-              <ul className="mt-8 grid grid-cols-2 gap-3">
-                {openModels.map((name, i) => (
-                  <motion.li
-                    key={name}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    whileInView={{ opacity: 1, scale: 1, transition: { duration: 0.5, ease, delay: i * 0.08 } }}
-                    viewport={viewport}
-                    className="rounded-2xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 px-5 py-6 text-center font-display text-lg font-semibold text-slate-900"
-                  >
-                    {name}
-                  </motion.li>
-                ))}
-              </ul>
-            </SpotlightCard>
-          </Reveal>
-          <Reveal>
-            <SpotlightCard tone="light" className="h-full p-8">
-              <p className="eyebrow-light">Model optimisation and deployment</p>
-              <h3 className="mt-5 text-2xl font-bold text-slate-900">Distilled, quantised and served anywhere</h3>
-              <p className="mt-3 text-slate-600">Distillation and quantisation, with serving on the hardware that fits your use case.</p>
-              <ul className="mt-8 grid grid-cols-2 gap-3">
-                {deploymentTargets.map((t, i) => {
-                  const Icon = targetIcons[t];
-                  return (
-                    <motion.li
-                      key={t}
-                      initial={{ opacity: 0, scale: 0.9 }}
-                      whileInView={{ opacity: 1, scale: 1, transition: { duration: 0.5, ease, delay: i * 0.08 } }}
-                      viewport={viewport}
-                      className="flex items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 px-5 py-6 font-display text-lg font-semibold text-slate-900"
-                    >
-                      <Icon size={20} className="text-electric" aria-hidden="true" />
-                      {t}
-                    </motion.li>
-                  );
-                })}
-              </ul>
-            </SpotlightCard>
-          </Reveal>
-        </div>
-      </Section>
-
-      {/* Lifecycle */}
-      <Section spotlight>
+      {/* Lifecycle — follows another dark section, so it skips its own top padding */}
+      <Section spotlight className="!pt-0">
         <SectionHeading
           eyebrow="Full model lifecycle"
           title="From raw data to"
