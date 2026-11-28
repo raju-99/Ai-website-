@@ -22,7 +22,7 @@ export default function Footer() {
             </p>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">{siteConfig.summary}</p>
             <div className="mt-8">
-              <MagneticButton to="/contact">Discuss Your AI Project</MagneticButton>
+              <MagneticButton to="/contact" variant="ghost-dark">Discuss Your AI Project</MagneticButton>
             </div>
           </div>
 

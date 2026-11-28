@@ -51,7 +51,7 @@ export default function About() {
         highlight="measurable business results"
         intro="Ramesh AI Services is an AI engineering and consulting company. We build enterprise AI applications, agentic and voice AI, intelligent automation and custom models, and take them from experiment to production."
       >
-        <MagneticButton to="/contact">Discuss Your AI Project</MagneticButton>
+        <MagneticButton to="/contact" variant="ghost-dark">Discuss Your AI Project</MagneticButton>
       </PageHero>
 
       <Section surface="light" grid>

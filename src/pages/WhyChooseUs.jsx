@@ -46,7 +46,7 @@ export default function WhyChooseUs() {
         highlight="with us"
         intro="A partner focused on outcomes, speed and long-term ownership by your team."
       >
-        <MagneticButton to="/contact">Discuss Your AI Project</MagneticButton>
+        <MagneticButton to="/contact" variant="ghost-dark">Discuss Your AI Project</MagneticButton>
       </PageHero>
 
       <Section surface="light" grid>

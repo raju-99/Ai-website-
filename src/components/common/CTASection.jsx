@@ -41,7 +41,7 @@ export default function CTASection({
             {body}
           </motion.p>
           <motion.div variants={fadeUp} className="relative mt-10 flex flex-wrap items-center justify-center gap-4">
-            <MagneticButton to={primary.to}>{primary.label}</MagneticButton>
+            <MagneticButton to={primary.to} variant="ghost-dark">{primary.label}</MagneticButton>
             {secondary && (
               <MagneticButton to={secondary.to} variant="ghost-dark">
                 {secondary.label}

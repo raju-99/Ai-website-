@@ -27,7 +27,7 @@ export default function Services() {
         intro="We add generative AI, AI agents and intelligent automation to the applications, data and workflows you already own, without a disruptive rebuild."
       >
         <div className="flex flex-wrap gap-4">
-          <MagneticButton to="/contact">Discuss Your AI Project</MagneticButton>
+          <MagneticButton to="/contact" variant="ghost-dark">Discuss Your AI Project</MagneticButton>
           <MagneticButton to="/solutions" variant="ghost-dark">
             Need something new?
           </MagneticButton>
