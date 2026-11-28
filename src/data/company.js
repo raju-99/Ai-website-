@@ -10,12 +10,6 @@ import {
   ScanEye,
 } from 'lucide-react';
 
-export const stats = [
-  { value: 15, suffix: '+', label: 'years of product engineering' },
-  { value: 4, suffix: '', label: 'phase delivery, from assessment to operations' },
-  { value: 100, suffix: '%', label: 'vendor-neutral model and cloud choice' },
-];
-
 export const overview = {
   paragraphs: [
     'Ramesh AI Services helps organisations turn AI from experiments into production systems that deliver measurable business results. We add intelligence to the systems you already run, build new AI products from the ground up, and keep them accurate, secure and cost-efficient after launch.',

@@ -2,7 +2,6 @@ import PageTransition from '../components/motion/PageTransition';
 import Hero from '../components/home/Hero';
 import Section from '../components/common/Section';
 import SectionHeading from '../components/common/SectionHeading';
-import StatsGrid from '../components/common/StatsGrid';
 import ArrowLink from '../components/common/ArrowLink';
 import CTASection from '../components/common/CTASection';
 import FeatureCard from '../components/ui/FeatureCard';
@@ -33,13 +32,6 @@ export default function Home() {
   return (
     <PageTransition>
       <Hero />
-
-      {/* Stats */}
-      <section data-surface="dark" className="relative bg-midnight pb-20">
-        <div className="container-site">
-          <StatsGrid />
-        </div>
-      </section>
 
       {/* What we build */}
       <Section id="overview" surface="light" grid>

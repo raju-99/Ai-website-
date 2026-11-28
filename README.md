@@ -19,7 +19,7 @@ src/
   components/
     cursor/   CursorProvider (single global pointer listener), CustomCursor, CursorGlow
     motion/   variants, Reveal, StaggerContainer, PageTransition, MagneticButton, SpotlightCard
-    common/   Section, SectionHeading, PageHero, NetworkCanvas, AmbientBackground, StatsGrid, CTASection, …
+    common/   Section, SectionHeading, PageHero, NetworkCanvas, AmbientBackground, CTASection, …
     layout/   Header, Footer, Layout
     ui/       FeatureCard, ProcessTimeline, LifecycleFlow
     home/ contact/

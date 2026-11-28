@@ -3,7 +3,6 @@ import PageTransition from '../components/motion/PageTransition';
 import PageHero from '../components/common/PageHero';
 import Section from '../components/common/Section';
 import SectionHeading from '../components/common/SectionHeading';
-import StatsGrid from '../components/common/StatsGrid';
 import CTASection from '../components/common/CTASection';
 import FeatureCard from '../components/ui/FeatureCard';
 import SpotlightCard from '../components/motion/SpotlightCard';
@@ -68,14 +67,8 @@ export default function About() {
         </div>
       </Section>
 
-      <Section spotlight>
-        <SectionHeading eyebrow="By the numbers" title="Experience you can" highlight="build on" align="center" />
-        <div className="mt-14">
-          <StatsGrid />
-        </div>
-      </Section>
-
-      <Section surface="light">
+      {/* Follows another light section, so it skips its own top padding */}
+      <Section surface="light" className="!pt-0">
         <SectionHeading
           eyebrow="Our experience"
           title="Product engineering meets"
