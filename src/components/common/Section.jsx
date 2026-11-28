@@ -28,7 +28,7 @@ export default function Section({
       ref={ref}
       id={id}
       data-surface={surface}
-      className={`relative overflow-hidden py-20 sm:py-24 lg:py-28 ${surfaceClasses} ${
+      className={`relative overflow-hidden py-12 sm:py-14 lg:py-16 ${surfaceClasses} ${
         spotlight ? 'section-spotlight' : ''
       } ${className}`}
       {...rest}

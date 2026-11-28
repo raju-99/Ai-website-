@@ -13,7 +13,7 @@ export default function Footer() {
       <div aria-hidden="true" className="orb bg-green-700" style={{ width: 380, height: 380, bottom: '-40%', left: '-10%', opacity: 0.18 }} />
       <div aria-hidden="true" className="orb bg-green-500" style={{ width: 320, height: 320, top: '-30%', right: '-8%', opacity: 0.15 }} />
 
-      <div className="container-site relative z-[1] py-16 sm:py-20">
+      <div className="container-site relative z-[1] py-12 sm:py-14">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_2fr]">
           <div>
             <Logo />

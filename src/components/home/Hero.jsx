@@ -60,7 +60,7 @@ export default function Hero() {
       ref={sectionRef}
       onPointerMove={onMove}
       data-surface="dark"
-      className="section-spotlight relative flex min-h-[100svh] items-center overflow-hidden bg-midnight pb-20 pt-32 lg:pt-28"
+      className="section-spotlight relative flex items-center overflow-hidden bg-midnight pb-16 pt-28 sm:pb-28 lg:pt-32"
     >
       <AmbientBackground variant="hero" />
       <NetworkCanvas />

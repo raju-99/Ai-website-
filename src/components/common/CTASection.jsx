@@ -19,7 +19,7 @@ export default function CTASection({
   usePointerPosition(ref, { enabled: pointerEffects });
 
   return (
-    <section data-surface="dark" className="relative bg-midnight py-20 sm:py-24">
+    <section data-surface="dark" className="relative bg-midnight py-12 sm:py-16">
       <div className="container-site">
         <motion.div
           ref={ref}
